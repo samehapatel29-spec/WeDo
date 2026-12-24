@@ -46,7 +46,6 @@ export const api = {
   getMe: () => apiRequest('/api/me'),
   signup: (payload) => apiRequest('/api/auth/signup', { method: 'POST', body: payload }),
   login: (payload) => apiRequest('/api/auth/login', { method: 'POST', body: payload }),
-  demoLogin: () => apiRequest('/api/auth/demo', { method: 'POST' }),
   logout: () => apiRequest('/api/auth/logout', { method: 'POST' }),
   updateProfile: (payload) => apiRequest('/api/me', { method: 'PATCH', body: payload }),
 

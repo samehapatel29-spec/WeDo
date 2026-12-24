@@ -3,7 +3,7 @@ import { ArrowRight, Sparkles, Check, Users, Zap } from 'lucide-react';
 import { Logo } from './Logo.jsx';
 import { EMOJI_CHOICES, THEME_LIST } from '../utils.js';
 
-export function AuthView({ onLogin, onSignup, onDemoLogin, invitePreview }) {
+export function AuthView({ onLogin, onSignup, invitePreview }) {
   const [mode, setMode] = useState(invitePreview ? 'signup' : 'login');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -25,18 +25,6 @@ export function AuthView({ onLogin, onSignup, onDemoLogin, invitePreview }) {
       }
     } catch (err) {
       setError(err.message || 'Something went wrong.');
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function handleDemo() {
-    setError('');
-    setBusy(true);
-    try {
-      await onDemoLogin();
-    } catch (err) {
-      setError(err.message || 'Could not sign into demo.');
     } finally {
       setBusy(false);
     }
@@ -245,22 +233,6 @@ export function AuthView({ onLogin, onSignup, onDemoLogin, invitePreview }) {
               </button>
             </form>
 
-            {/* Instant demo exploration */}
-            <div className="mt-5 pt-4 border-t border-[#F2EFE9]">
-              <button
-                type="button"
-                onClick={handleDemo}
-                disabled={busy}
-                className="w-full py-2.5 rounded-2xl bg-[#E6F3EB] hover:bg-[#D5ECDF] text-[#225941] text-xs font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
-              >
-                <Sparkles className="w-3.5 h-3.5" />
-                Try Demo Squad (Maya, Leo, Chloe & Sam)
-              </button>
-              <p className="mt-2 text-center text-[11px] text-[#8A8A93]">
-                Or log in as <span className="font-mono text-[#52525B]">leo@wedo.app</span> /{' '}
-                <span className="font-mono text-[#52525B]">demo1234</span> in another tab to test live sync!
-              </p>
-            </div>
           </div>
         </div>
       </div>

@@ -135,16 +135,6 @@ app.post('/api/auth/login', (req, res) => {
   res.json({ token, ...buildBootstrap(user) });
 });
 
-app.post('/api/auth/demo', (_req, res) => {
-  const demoUser = db.data.users.find((u) => u.email === 'maya@wedo.app');
-  if (!demoUser) {
-    return res.status(404).json({ error: 'Demo account is unavailable.' });
-  }
-  const token = createSession(demoUser.id);
-  setSessionCookie(res, token);
-  res.json({ token, ...buildBootstrap(demoUser) });
-});
-
 app.post('/api/auth/logout', (req, res) => {
   const token = extractToken(req);
   destroySession(token);

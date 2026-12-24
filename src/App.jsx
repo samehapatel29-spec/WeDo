@@ -290,12 +290,6 @@ export default function App() {
     await handleAuthSuccess(res);
   }
 
-  async function handleDemoLogin() {
-    const res = await api.demoLogin();
-    await handleAuthSuccess(res);
-    pushToast('Signed in as Maya Lin (Demo Squad) ✨', { kind: 'success' });
-  }
-
   async function handleLogout() {
     try {
       await api.logout();
@@ -576,7 +570,6 @@ export default function App() {
         <AuthView
           onLogin={handleLogin}
           onSignup={handleSignup}
-          onDemoLogin={handleDemoLogin}
           invitePreview={inviteState.data}
         />
         <ToastStack toasts={toasts} onDismiss={dismissToast} />
